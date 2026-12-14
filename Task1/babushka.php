@@ -1,7 +1,7 @@
 <?php
-const BYE_COUNT = 3;    
+const BYE_COUNT = 3;
 const YEAR_FROM = 1897;
-const YEAR_TO   = 2076;
+const YEAR_TO = 2076;
 
 function isBye(string $phrase): bool
 {
@@ -20,27 +20,25 @@ $byes = 0;
 while (true) {
     echo '> ';
     $line = fgets(STDIN);
-    if($line === false){
+    if ($line === false) {
         echo "\n";
         break;
     }
     $phrase = trim($line);
 
-    if(isBye($phrase)){
+    if (isBye($phrase)) {
         $byes++;
         if ($byes >= BYE_COUNT) {
             echo "ДО СВИДАНИЯ, МИЛЫЙ!\n";
             break;
         }
-    } 
-    else{
+    } else {
         $byes = 0;
     }
 
-    if(isShout($phrase)){
+    if (isShout($phrase)) {
         echo 'НЕТ, НИ РАЗУ С ' . random_int(YEAR_FROM, YEAR_TO) . " ГОДА!\n";
-    } 
-    else{
+    } else {
         echo "АСЬ?! ГОВОРИ ГРОМЧЕ, ВНУЧЕК!\n";
     }
 }
