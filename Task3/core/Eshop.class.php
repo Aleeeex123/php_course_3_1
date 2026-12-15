@@ -67,4 +67,36 @@ class Eshop
         }
         return new IteratorIterator(new ArrayIterator($books));
     }
+
+    public static function saveOrder(Order $order): void
+    {
+        $id = Cleaner::str2quote($order->id, self::$db);
+        self::$db->beginTransaction();
+        try {
+            self::call('spSaveOrder', [
+                $id,
+                Cleaner::str2db($order->customer, self::$db),
+                Cleaner::str2db($order->email, self::$db),
+                Cleaner::str2db($order->phone, self::$db),
+                Cleaner::str2db($order->address, self::$db),
+            ]);
+            foreach ($order->items as $item) {
+                self::call('spSaveOrderedItems', [$id, (int) $item->id, (int) $item->quantity]);
+            }
+            self::$db->commit();
+        } catch (PDOException $e) {
+            self::$db->rollBack();
+            throw $e;
+        }
+        Basket::create();
+    }
+
+    public static function getOrders(): Iterator
+    {
+        $orders = self::call('spGetOrders', [], 'Order');
+        foreach ($orders as $order) {
+            $order->items = self::call('spGetOrderedItems', [Cleaner::str2quote($order->id, self::$db)], 'Book');
+        }
+        return new IteratorIterator(new ArrayIterator($orders));
+    }
 }
