@@ -14,17 +14,20 @@ spl_autoload_register();
 
 const ERROR_LOG = ADMIN_DIR . 'error.log';
 const ERROR_MSG = 'Срочно обратитесь к администратору! admin@email.info';
-function errors_log($msg, $file, $line){
+function errors_log($msg, $file, $line)
+{
     $dt = date('d-m-Y H:i:s');
     $message = "$dt - $msg in $file:$line\n";
     error_log($message, 3, ERROR_LOG);
     echo ERROR_MSG;
 }
-function error_handler($no, $msg, $file, $line) {
+function error_handler($no, $msg, $file, $line)
+{
     errors_log($msg, $file, $line);
 }
 set_error_handler('error_handler');
-function exception_handler($e) {
+function exception_handler($e)
+{
     errors_log($e->getMessage(), $e->getFile(), $e->getLine());
 }
 set_exception_handler('exception_handler');
@@ -39,3 +42,5 @@ const DB = [
     'PASS' => '',
     'NAME' => 'eshop',
 ];
+
+Eshop::init(DB);
