@@ -1,6 +1,6 @@
 <h1>Каталог товаров</h1>
 <p class='admin'><a href='admin'>админка</a></p>
-<p>Товаров в <a href='basket'>корзине</a>: </p>
+<p>Товаров в <a href='basket'>корзине</a>: <?= count(Basket::$basket) - 1 ?></p>
 <table>
 	<tr>
 		<th>Название</th>
@@ -23,7 +23,9 @@
 			<td>
 				<?= $book->price ?>
 			</td>
-			<td><a href='add_item_to_basket?id=<?= $book->id ?>'>В корзину</a></td>
+			<td>
+				<a href='add_item_to_basket?id=<?= $book->id ?>'>В корзину</a>
+			</td>
 		</tr>
 	<?php endforeach; ?>
 </table>

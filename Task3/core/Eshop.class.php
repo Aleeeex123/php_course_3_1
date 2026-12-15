@@ -34,7 +34,6 @@ class Eshop
             ]);
             return true;
         } catch (PDOException $e) {
-            errors_log($e->getMessage(), $e->getFile(), $e->getLine());
             return false;
         }
     }
@@ -42,5 +41,30 @@ class Eshop
     public static function getItemsFromCatalog(): Iterator
     {
         return new IteratorIterator(new ArrayIterator(self::call('spGetCatalog', [], 'Book')));
+    }
+
+    public static function addItemToBasket(int $id): void
+    {
+        Basket::add($id);
+        Basket::save();
+    }
+
+    public static function removeItemFromBasket(int $id): void
+    {
+        Basket::remove($id);
+        Basket::save();
+    }
+
+    public static function getItemsFromBasket(): Iterator
+    {
+        $ids = array_keys(array_diff_key(Basket::$basket, [Basket::ORDER_ID => 0]));
+        $books = [];
+        if ($ids) {
+            $books = self::call('spGetItemsForBasket', [Cleaner::str2quote(implode(',', array_map('intval', $ids)), self::$db)], 'Book');
+        }
+        foreach ($books as $book) {
+            $book->quantity = (int) Basket::$basket[$book->id];
+        }
+        return new IteratorIterator(new ArrayIterator($books));
     }
 }
