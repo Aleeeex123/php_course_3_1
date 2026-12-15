@@ -39,10 +39,17 @@ set_exception_handler('exception_handler');
 const DB = [
     'HOST' => 'localhost',
     'USER' => 'root',
-    'PASS' => '1974',
+    'PASS' => '',
     'NAME' => 'eshop',
 ];
 
 Eshop::init(DB);
 Basket::init();
 
+session_start();
+
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+if (str_starts_with($path, '/admin') && !Eshop::isAdmin()) {
+    header('Location: /enter');
+    exit;
+}

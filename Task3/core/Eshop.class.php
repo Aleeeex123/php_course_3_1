@@ -99,4 +99,54 @@ class Eshop
         }
         return new IteratorIterator(new ArrayIterator($orders));
     }
+
+    public static function createHash(string $password): string
+    {
+        return password_hash($password, PASSWORD_DEFAULT);
+    }
+
+    public static function userAdd(User $user): bool
+    {
+        try {
+            self::call('spSaveAdmin', [
+                Cleaner::str2db($user->login, self::$db),
+                Cleaner::str2quote(self::createHash($user->password), self::$db),
+                Cleaner::str2db($user->email, self::$db),
+            ]);
+            return true;
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    public static function userGet(User $user): User
+    {
+        return self::call('spGetAdmin', [Cleaner::str2db($user->login, self::$db)], 'User')[0] ?? new User();
+    }
+
+    public static function userCheck(User $user): bool
+    {
+        return self::userGet($user)->login !== '';
+    }
+
+    public static function isAdmin(): bool
+    {
+        return isset($_SESSION['admin']);
+    }
+
+    public static function logIn(User $user): bool
+    {
+        $stored = self::userGet($user);
+        if ($stored->login === '' || !password_verify($user->password, $stored->password)) {
+            return false;
+        }
+        $_SESSION['admin'] = $stored->login;
+        return true;
+    }
+
+    public static function logOut(): void
+    {
+        unset($_SESSION['admin']);
+    }
 }
+

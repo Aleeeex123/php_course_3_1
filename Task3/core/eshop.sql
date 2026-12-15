@@ -140,4 +140,4 @@ END//
 DELIMITER ;
 
 INSERT IGNORE INTO admins (login, password, email)
-VALUES ('admin','$2y$10$XUo6vIdtLgn/HR5sBe0flejXi7JP8tEFW9z8.j7ELFNefnCZcnbdG', 'admin@example.com');
+VALUES ('admin','$2y$12$Gh2km6FpIUBP1gRkyDd9wOhlSTpWARDUPELwiDnBIkp.WjnGKwPiS', 'admin@example.com');

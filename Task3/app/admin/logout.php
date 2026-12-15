@@ -1,2 +1,4 @@
 <?php
-echo 'Для того, чтобы выйти, надо сначала зайти';
+Eshop::logOut();
+header('Location: /enter');
+exit;

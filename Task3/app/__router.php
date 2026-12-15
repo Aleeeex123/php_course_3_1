@@ -11,15 +11,21 @@ switch (rtrim($path, '/')):
     case '/basket':
         require_once 'basket.php';
         break;
+    case '/enter':
+        require_once 'enter.php';
+        break;
+    case '/login':
+        require_once 'login.php';
+        break;
     case '/admin':
         require_once 'admin.php';
-        break;    
+        break;
     case '/admin/add_item_to_catalog':
         require_once 'add_item_to_catalog.php';
         break;
     case '/admin/save_item_to_catalog':
         require_once 'save_item_to_catalog.php';
-        break;    
+        break;
     case '/add_item_to_basket':
         require_once 'add_item_to_basket.php';
         break;
@@ -31,7 +37,7 @@ switch (rtrim($path, '/')):
         break;
     case '/save_order':
         require_once 'save_order.php';
-        break;   
+        break;
     case '/admin/orders':
         require_once 'orders.php';
         break;
