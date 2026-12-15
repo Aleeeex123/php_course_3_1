@@ -39,8 +39,10 @@ set_exception_handler('exception_handler');
 const DB = [
     'HOST' => 'localhost',
     'USER' => 'root',
-    'PASS' => '',
+    'PASS' => '1974',
     'NAME' => 'eshop',
 ];
 
 Eshop::init(DB);
+Basket::init();
+

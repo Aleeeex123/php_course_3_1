@@ -34,6 +34,7 @@ class Eshop
             ]);
             return true;
         } catch (PDOException $e) {
+            errors_log($e->getMessage(), $e->getFile(), $e->getLine());
             return false;
         }
     }
